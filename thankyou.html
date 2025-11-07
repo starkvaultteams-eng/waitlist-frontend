@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starkvault | Thank You</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* === Wrapper & Body === */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #090910;
+      color: #fff;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .grid-wrapper {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .grid-background {
+      background: repeating-linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0.02) 0 1px,
+          transparent 1px 80px
+        ),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.02) 0 1px,
+          transparent 1px 80px
+        );
+      width: 200%;
+      height: 200%;
+      position: absolute;
+      animation: gridShift 30s linear infinite;
+    }
+    @keyframes gridShift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-50px, -50px); }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* === Header with loader === */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .loader {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, #7d65ff, #bca5ff);
+      animation: spin 1.2s linear infinite, glowPulse 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 10px #a58cff);
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { filter: drop-shadow(0 0 10px #a58cff); }
+      50% { filter: drop-shadow(0 0 30px #bca5ff) drop-shadow(0 0 60px #7d65ff); }
+    }
+
+    .brand-text {
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #d3c3ff;
+      letter-spacing: 1px;
+      animation: textPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes textPulse {
+      0%, 100% { text-shadow: 0 0 10px #bca5ff44; }
+      50% { text-shadow: 0 0 25px #bca5ff88, 0 0 40px #7d65ff66; }
+    }
+
+    /* === Headline === */
+    h1 {
+      font-size: 1.6rem;
+      line-height: 1.4;
+      margin-bottom: 2rem;
+    }
+
+    h1 span {
+      color: #a18aff;
+      font-weight: 600;
+    }
+
+    /* === Message box === */
+    .message-box {
+      background: rgba(155, 140, 255, 0.1);
+      border: 1px solid #9b8cff;
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      color: #fff;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === Back button === */
+    .back-btn {
+      background: #9b8cff;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.8rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #8a7de6;
+    }
+  </style>
+</head>
+<body>
+  <!-- Moving Grid Background -->
+  <div class="grid-wrapper">
+    <div class="grid-background"></div>
+  </div>
+
+  <div class="wrapper">
+    <!-- Brand Header -->
+    <div class="header">
+      <div class="loader"></div>
+      <span class="brand-text">Starkvault</span>
+    </div>
+
+    <h1>Thanks for joining the waitlist! <br /><span>Welcome to Starkvault ⚡</span></h1>
+
+    <div class="message-box">
+      ✅ Hey <strong id="user-name"></strong>, you’re officially on our early access list! Keep your eyes on your inbox 👀
+    </div>
+
+    <button class="back-btn" onclick="goBack()">Go Back</button>
+  </div>
+
+  <script>
+    const userName = localStorage.getItem("waitlistName") || "there";
+    document.getElementById("user-name").textContent = userName;
+
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+</body>
+</html>

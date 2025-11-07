@@ -1,0 +1,169 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #090910;
+  color: #fff;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === Moving Grid Background === */
+.grid-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.grid-background {
+  background: repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.02) 0 1px,
+      transparent 1px 80px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.02) 0 1px,
+      transparent 1px 80px
+    );
+  width: 200%;
+  height: 200%;
+  position: absolute;
+  animation: gridShift 30s linear infinite;
+}
+@keyframes gridShift {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-50px, -50px);
+  }
+}
+
+/* === Wrapper === */
+.wrapper {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* === Header === */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Loader beside brand */
+.loader {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #7d65ff, #bca5ff);
+  animation: spin 1.2s linear infinite, glowPulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px #a58cff);
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px #a58cff);
+  }
+  50% {
+    filter: drop-shadow(0 0 30px #bca5ff) drop-shadow(0 0 60px #7d65ff);
+  }
+}
+
+.brand-text {
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: #d3c3ff;
+  letter-spacing: 1px;
+  animation: textPulse 4s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+  0%,
+  100% {
+    text-shadow: 0 0 10px #bca5ff44;
+  }
+  50% {
+    text-shadow: 0 0 25px #bca5ff88, 0 0 40px #7d65ff66;
+  }
+}
+
+/* === Headline === */
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.4;
+  margin-bottom: 2rem;
+}
+
+h1 span {
+  color: #a18aff;
+  font-weight: 600;
+}
+
+/* === Form === */
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+input {
+  width: 280px;
+  padding: 0.7rem 1rem;
+  border: 1px solid #2f2a45;
+  background: #14121e;
+  color: #fff;
+  border-radius: 10px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+input:focus {
+  border-color: #7d65ff;
+  box-shadow: 0 0 15px #7d65ff60;
+}
+
+/* === Button === */
+button {
+  background: linear-gradient(90deg, #7d65ff, #bca5ff);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1.4rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #7d65ff70;
+}

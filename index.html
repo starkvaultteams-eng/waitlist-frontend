@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starkvault | Waitlist</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grid-wrapper">
+    <div class="grid-background"></div>
+  </div>
+
+  <div class="wrapper">
+    <!-- Brand header -->
+    <div class="header">
+      <div class="loader"></div>
+      <span class="brand-text">Starkvault</span>
+    </div>
+
+    <h1>Join the waitlist <br />to <span>get early access</span></h1>
+
+    <form id="waitlist-form">
+      <input type="text" id="fullName" placeholder="Full name" required />
+      <input type="email" id="email" placeholder="Email address" required />
+        <!-- Honeypot: hide this visually but keep it in the DOM -->
+<input type="text" name="hp_phone" id="hp_phone" value="" style="display:none">
+
+
+      <button type="submit">Join the Waitlist</button>
+    </form>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
